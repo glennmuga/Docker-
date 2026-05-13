@@ -168,6 +168,99 @@ Manage containers (start, stop, remove)
 Manage images (download, delete)
 Work inside containers easily
 
+✅ Running specific image versions
+Shelldocker run redis:4.0``Show more lines
+👉 Runs a specific version of Redis (4.0 instead of latest)
+💡 Useful when your app depends on a particular version
+
+🔍 Where to find versions?
+👉 Check versions (called tags) on Docker Hub
+Example: redis:4.0, redis:6.2, etc.
+
+✅ Interactive & Input Mode
+Shelldocker run -i ubuntu``Show more lines
+👉 Runs container in interactive mode (accepts input)
+Shelldocker run -it ubuntuShow more lines
+👉 Runs container with:
+
+-i → input
+-t → terminal
+
+💡 This lets you log into the container like a normal machine
+
+✅ Port Mapping
+Shelldocker run -p 80:5000 my-app``Show more lines
+👉 Connects:
+
+Port 80 (your laptop)
+To port 5000 (inside container)
+
+💡 So when you open:
+http://localhost:80
+
+It actually hits the app running on port 5000 inside container
+
+✅ Volume Mounting (Data Persistence)
+Shelldocker run -v /opt/datadir:/var/lib/mysql mysql``Show more lines
+👉 Connects:
+
+Folder on your system → /opt/datadir
+Folder inside container → /var/lib/mysql
+
+💡 This ensures:
+
+Data is saved outside the container
+Data is not lost when container is deleted
+
+
+✅ Inspect Container Details
+Shelldocker inspect <container_name>``Show more lines
+👉 Shows complete technical details like:
+
+IP address
+Environment variables
+Network info
+
+💡 Think of it as deep debugging info
+
+✅ View Container Logs
+Shelldocker logs <container_name>Show more lines
+👉 Shows app output / logs
+💡 Very useful for:
+
+Debugging errors
+Checking why container failed
+
+
+✅ MySQL Important Note
+Shelldocker run mysqlShow more lines
+👉 Just running MySQL container is not enough ❌
+💡 You should always:
+
+Use volumes to save data
+Otherwise data is lost when container stops
+
+
+💡 Interview Tips
+
+✅ Tags → control version (redis:4.0)
+✅ -it → interactive terminal access
+✅ -p → connects container to host (port mapping)
+✅ -v → persistent storage (very important in real world)
+✅ logs & inspect → debugging tools
+
+
+✅ One-Line Summary
+👉 These commands help you:
+
+Run specific versions
+Interact with containers
+Connect apps to your system
+Store data safely
+Debug issues easily
+
+
+
 
 
 
