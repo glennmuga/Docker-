@@ -84,54 +84,88 @@ Docker helps you:
 
 💡 Analogy
 Docker is like a portable environment:
-
 Instead of adjusting to every new system, you carry your entire setup with you.
 
-Docker commands:
 
-docker run nginx : runs the image availble in nginx 
+🚀 Basic Commands
+▶️ Run a container
+Shelldocker run nginxShow more lines
+Runs the nginx image as a container (downloads it if not present).
+Shelldocker run ubuntu``Show more lines
+Runs an Ubuntu container (pulls image automatically if not available).
 
-docker ps : shows contianer id and info 
+📋 List containers
+Shelldocker psShow more lines
+Shows currently running containers with details like ID and name.
+Shelldocker ps -aShow more lines
+Shows all containers (running + stopped + exited).
 
-docker ps -a : shows status of the container 
+🛑 Stop a container
+Shelldocker stop <container_name>Show more lines
+Stops a running container safely.
 
-docker ps 
+❌ Remove a container
+Shelldocker rm <container_id>Show more lines
+Deletes a container permanently (helps free disk space).
+👉 Best practice: Remove unused containers after stopping them.
 
-docker stop " container name"
+🖼️ Image Commands
+Shelldocker images``Show more lines
+Lists all Docker images available on your system.
+Shelldocker pull <image_name>``Show more lines
+Downloads an image from Docker Hub.
+Shelldocker rmi <image_name>Show more lines
+Deletes an image from your system.
+👉 Note: You must remove all containers using the image before deleting it.
 
-docker rm : remove the container complettely 
+🧑‍💻 Working Inside Containers
+▶️ Run interactive container
+Shelldocker run -it centos bash``Show more lines
 
-docker images : check the images present 
+Starts a CentOS container
+Opens a terminal inside it
+👉 You are now inside the container
 
-docker rmi "image" : to remove image but remove all the dependecies 
 
-docker pull : pulls the image 
+🔍 Check OS inside container
+Shellcat /etc/*release*Show more lines
+Displays OS details of the container you are currently using.
 
-docker run ubuntu : pulls ubuntu image 
+🔄 Run in background
+Shelldocker run -d nginx``Show more lines
+Runs container in detached mode (background) so your terminal is free.
 
-to keep a container alive we need to run an image 
-eg: docker run -it centos bash 
-this logs into the centos 
-you are now logged into the docker container 
+🔍 Execute command inside running container
+Shelldocker exec <container_id> cat /etc/*release*Show more lines
+Runs a command inside a running container without logging in
 
-to confirm the os you are working on the command we can use is 
-cat /etc/*release*
+⚠️ Important Tips
 
-docker ps -a : all the containers that we ran in the past and exited 
+Always stop containers before removing them
+Always remove containers before deleting images
+Use docker ps -a to clean up old containers
+Use -d when you don’t want to block your terminal
 
-docker stop "name" : to kill the container forcefully 
 
-docker rm "containerid" : removes it from docker ps -a to reclaim disk space this is a good practice 
+✅ Example Workflow
+Shelldocker run -d nginx      
+# Start nginx in backgrounddocker
+ps 
+# Check running containers
+docker stop nginx  
+# Stop containerdocker 
+rm nginx 
+# Remove containerdocker 
+rmi nginx   
+# Remove imageShow more lines
 
-docker images : to see the images which i currently have on my docker 
+💡 Summary
+Docker commands help you:
 
-docker rmi "imagename" : removes the image 
-
-get rid of all the containers first before removing the image 
-
-run -d : to get back to the command prompt , container is running in the bg 
-
-docker exec "container id" cat/etc/*release*
+Run applications in containers
+Manage containers (start, stop, remove)
+Manage images (download, delete)
+Work inside containers easily
 
 
 
