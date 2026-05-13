@@ -148,6 +148,7 @@ Use -d when you don’t want to block your terminal
 
 
 ✅ Example Workflow
+
 Shelldocker run -d nginx      
 # Start nginx in backgrounddocker
 ps 
